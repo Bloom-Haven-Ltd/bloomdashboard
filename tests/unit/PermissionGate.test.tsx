@@ -4,7 +4,7 @@ import { PermissionGate } from '@/components/ui/PermissionGate';
 import { usePermissions } from '@/providers/AuthProvider';
 import type { ReactNode } from 'react';
 
-// AuthProvider touches Firebase/network on mount; stub the consumed hooks.
+// AuthProvider touches the network on mount; stub the consumed hooks.
 vi.mock('@/providers/AuthProvider', () => ({
   useAuth: vi.fn(),
   usePermissions: vi.fn(),
