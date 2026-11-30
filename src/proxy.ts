@@ -47,7 +47,7 @@ function isProtected(pathname: string): boolean {
  * Content-Security-Policy. 'unsafe-inline'/'unsafe-eval' are required by
  * Next.js hydration + Recharts' style injection today. Tightening to nonces
  * is tracked for the production-hardening phase — do not "fix" this blindly,
- * it will break hydration and Firebase Auth popups.
+ * it will break hydration.
  */
 function getConfiguredApiOrigin(): string | null {
   const raw = process.env.NEXT_PUBLIC_API_URL?.trim();
@@ -63,10 +63,6 @@ function contentSecurityPolicy(isDev: boolean): string {
   const apiOrigin = getConfiguredApiOrigin();
   const connectSources = [
     "'self'",
-    'https://*.googleapis.com',
-    'https://*.firebaseio.com',
-    'https://*.firebaseapp.com',
-    'wss://*.firebaseio.com',
     ...(apiOrigin ? [apiOrigin] : []),
   ].join(' ');
 
@@ -75,7 +71,7 @@ function contentSecurityPolicy(isDev: boolean): string {
     // Next.js inline scripts/styles + recharts dynamic styles.
     `style-src 'self' 'unsafe-inline'${isDev ? ' ' : ''}`,
     `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
-    // Firebase Auth (identitytoolkit, securetoken) + API + recharts data.
+    // API + recharts data.
     `connect-src ${connectSources}`,
     'img-src \'self\' data: blob: https:',
     "font-src 'self' data:",

@@ -82,9 +82,10 @@ export interface UserBrief {
 // Auth — mirrors app/modules/auth/schemas.py
 // ---------------------------------------------------------------------------
 
-/** Response of POST /auth/session. */
+/** Response of POST /auth/admin-login. */
 export interface SessionResponse {
   session_id: UUID;
+  access_token?: string;
   user: UserBrief;
   status: string;
   expires_at: ISODateTime;
@@ -102,12 +103,6 @@ export interface ActiveSession {
   created_at: ISODateTime;
   last_active_at: ISODateTime | null;
   is_current: boolean;
-}
-
-/** Request body of POST /auth/session. */
-export interface SessionCreateRequest {
-  app_type: 'admin_dashboard';
-  platform: 'web';
 }
 
 // ---------------------------------------------------------------------------
