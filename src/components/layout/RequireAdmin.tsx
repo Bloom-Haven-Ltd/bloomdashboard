@@ -13,14 +13,14 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/providers/AuthProvider';
 
 export function RequireAdmin({ children }: { children: ReactNode }) {
-  const { firebaseUser, adminUser, loading } = useAuth();
+  const { adminUser, loading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (!loading && !firebaseUser) {
+    if (!loading && !adminUser) {
       router.replace('/login');
     }
-  }, [loading, firebaseUser, router]);
+  }, [loading, adminUser, router]);
 
   if (loading) {
     return (
@@ -36,7 +36,7 @@ export function RequireAdmin({ children }: { children: ReactNode }) {
     );
   }
 
-  if (!firebaseUser || !adminUser) return null;
+  if (!adminUser) return null;
 
   return <>{children}</>;
 }

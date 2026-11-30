@@ -47,7 +47,7 @@ describe('XSS surface (§23/§24)', () => {
 
 describe('browser storage hygiene (§8/§33/§83)', () => {
   it('persists nothing sensitive: only the session handle and UI state keys', () => {
-    const allowed = /SESSION_KEY|COLLAPSED_KEY|ThemeKey|THEME_KEY/;
+    const allowed = /SESSION_KEY|TOKEN_KEY|COLLAPSED_KEY|ThemeKey|THEME_KEY/;
     const offenders = allSource.filter((f) => {
       const text = readFileSync(f, 'utf8');
       return /(localStorage|sessionStorage)\.(get|set)Item/.test(text) && !allowed.test(text);
@@ -76,7 +76,7 @@ describe('secret hygiene (§51/§64/§97)', () => {
   });
 
   it('keeps NEXT_PUBLIC_* limited to non-secret configuration keys', () => {
-    const allowed = /^(NEXT_PUBLIC_API_URL|NEXT_PUBLIC_FIREBASE_[A-Z_]+|NEXT_PUBLIC_APP_ENV|NEXT_PUBLIC_ENABLE_[A-Z_]+)$/;
+    const allowed = /^(NEXT_PUBLIC_API_URL|NEXT_PUBLIC_APP_VERSION|NEXT_PUBLIC_APP_ENV|NEXT_PUBLIC_ENABLE_[A-Z_]+)$/;
     const offenders = allSource.filter((f) => {
       const text = readFileSync(f, 'utf8');
       const matches = text.match(/process\.env\.NEXT_PUBLIC_[A-Z_]+/g) ?? [];

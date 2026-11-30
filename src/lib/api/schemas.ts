@@ -59,6 +59,7 @@ export function listSchema<T extends z.ZodTypeAny>(item: T) {
 
 export const sessionResponseSchema = z.object({
   session_id: uuid,
+  access_token: z.string().optional(),
   user: userBriefSchema,
   status: z.string(),
   expires_at: isoDateTime,

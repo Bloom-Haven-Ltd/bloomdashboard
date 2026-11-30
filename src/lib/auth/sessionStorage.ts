@@ -1,10 +1,9 @@
 /**
  * Admin session storage.
  *
- * The backend session ID is a credential-adjacent value: it must be stored
- * under a single namespaced key and cleared atomically with logout. No other
- * auth state is persisted client-side; identity and permissions always come
- * from the backend session validation, never from storage.
+ * The backend session ID and access token are credential-adjacent values:
+ * stored under namespaced keys and cleared atomically with logout.
+ * Identity and permissions always come from the backend session validation.
  *
  * A separate, PII-free presence cookie (`bloom.admin.hint=1`) is maintained
  * so edge middleware can redirect signed-out visitors before hydration.
@@ -12,6 +11,7 @@
  */
 
 const SESSION_KEY = 'bloom.admin.session_id';
+const TOKEN_KEY = 'bloom.admin.access_token';
 export const SESSION_HINT_COOKIE = 'bloom.admin.hint';
 
 function setHintCookie(): void {
@@ -34,20 +34,49 @@ export function readSessionId(): string | null {
   }
 }
 
-export function writeSessionId(sessionId: string): void {
+export function readAccessToken(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    return window.localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function writeSession(sessionId: string, accessToken: string): void {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.setItem(SESSION_KEY, sessionId);
+    window.localStorage.setItem(TOKEN_KEY, accessToken);
     setHintCookie();
   } catch {
     // Storage may be unavailable (private mode) — session simply won't persist.
   }
 }
 
+export function writeAccessToken(accessToken: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(TOKEN_KEY, accessToken);
+  } catch {
+    // Ignore storage failures.
+  }
+}
+
+/** Backward-compatible write of session ID only. */
+export function writeSessionId(sessionId: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(SESSION_KEY, sessionId);
+    setHintCookie();
+  } catch {}
+}
+
 export function clearSessionId(): void {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.removeItem(SESSION_KEY);
+    window.localStorage.removeItem(TOKEN_KEY);
   } catch {
     // Ignore storage failures on teardown.
   }
