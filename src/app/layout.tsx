@@ -5,6 +5,7 @@ import { AuthProvider } from "@/providers/AuthProvider";
 import { QueryProvider } from "@/providers/QueryProvider";
 import { ToastProvider } from "@/providers/ToastProvider";
 import { MotionProvider } from "@/providers/MotionProvider";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -35,6 +36,7 @@ export default function RootLayout({
             </QueryProvider>
           </AuthProvider>
         </MotionProvider>
+        <Analytics />
       </body>
     </html>
   );
