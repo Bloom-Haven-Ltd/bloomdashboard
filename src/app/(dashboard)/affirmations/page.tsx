@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import {
   Plus,
   Search,
@@ -130,12 +130,27 @@ export default function DailyAffirmationsPage() {
     setFormError(null);
   };
 
+  const handleCloseFormModal = useCallback(() => {
+    setIsCreateOpen(false);
+    setEditingAffirmation(null);
+  }, []);
+
   // Submit Create or Edit
   const handleSave = async () => {
-    if (!formText.trim()) {
+    const trimmedText = formText.trim();
+    if (!trimmedText) {
       setFormError('Please enter an affirmation message.');
       return;
     }
+    if (trimmedText.length < 3) {
+      setFormError('Affirmation message must be at least 3 characters.');
+      return;
+    }
+    if (trimmedText.length > 1000) {
+      setFormError('Affirmation message must be 1000 characters or fewer.');
+      return;
+    }
+    setFormError(null);
 
     try {
       if (editingAffirmation) {
@@ -154,7 +169,7 @@ export default function DailyAffirmationsPage() {
         await createMutation.mutateAsync({
           text: formText.trim(),
           category: formCategory,
-          author: formAuthor.trim() || 'Bloom Health',
+          author: formAuthor.trim() || 'Bloom Haven Health',
           scheduled_date: formDate ? formDate : null,
           is_active: formIsActive,
         });
@@ -460,10 +475,7 @@ export default function DailyAffirmationsPage() {
       {/* Create / Edit Modal */}
       <Modal
         open={isCreateOpen || editingAffirmation !== null}
-        onClose={() => {
-          setIsCreateOpen(false);
-          setEditingAffirmation(null);
-        }}
+        onClose={handleCloseFormModal}
         title={editingAffirmation ? 'Edit Affirmation' : 'Create New Affirmation'}
         description="This affirmation will be displayed in the patient mobile app home screen."
         size="md"

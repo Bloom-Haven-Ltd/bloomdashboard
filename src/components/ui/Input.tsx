@@ -11,6 +11,8 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   /** Renders the label visually hidden while keeping it accessible. */
   hideLabel?: boolean;
   leadingIcon?: ReactNode;
+  /** Optional interactive or decorative element rendered inside the right edge. */
+  trailingElement?: ReactNode;
 }
 
 /**
@@ -18,7 +20,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
  * inline error wiring via aria-describedby, and crisp focus rings.
  */
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, hint, error, hideLabel, leadingIcon, className, id, required, ...props },
+  { label, hint, error, hideLabel, leadingIcon, trailingElement, className, id, required, ...props },
   ref
 ) {
   const autoId = useId();
@@ -57,10 +59,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             'disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-foreground-subtle',
             error ? 'border-danger focus:border-danger focus:ring-danger/20' : 'border-border hover:border-border-strong',
             leadingIcon && 'pl-9.5',
+            trailingElement && 'pr-10',
             className
           )}
           {...props}
         />
+        {trailingElement && (
+          <span className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center">
+            {trailingElement}
+          </span>
+        )}
       </div>
       {hint && !error && (
         <p id={hintId} className="mt-1 text-xs text-foreground-subtle">
