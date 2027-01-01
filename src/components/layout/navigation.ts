@@ -64,6 +64,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: 'Telehealth', href: '/telehealth', permission: 'consultations.read', icon: 'Video', phase: 'now' },
       { label: 'Pharmacy', href: '/pharmacy', permission: 'pharmacy.read', icon: 'Building2', phase: 'now' },
       { label: 'Prescriptions', href: '/prescriptions', permission: 'prescriptions.read', icon: 'Pill', phase: 'now' },
+      { label: 'E-Prescriptions', href: '/eprescriptions', permission: 'prescriptions.read', icon: 'FileText', phase: 'now' },
       { label: 'Pharmacy Orders', href: '/orders', permission: 'pharmacy.read', icon: 'Package', phase: 'now' },
       { label: 'Laboratory', href: '/laboratory', permission: 'laboratory.read', icon: 'Microscope', phase: 'now' },
       { label: 'Lab Bookings', href: '/lab-bookings', permission: 'laboratory.read', icon: 'TestTubes', phase: 'now' },
@@ -91,6 +92,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: 'Platform',
     items: [
       { label: 'Platform Health', href: '/platform', permission: 'admin.read', icon: 'Activity', phase: 'now' },
+      { label: 'Email', href: '/email', permission: 'admin.read', icon: 'Mail', phase: 'now' },
       { label: 'Audit Logs', href: '/audit-logs', permission: 'audit.read', icon: 'ScrollText', phase: 'now' },
       { label: 'Security Events', href: '/platform/security', permission: 'audit.read', icon: 'Lock', phase: 'now' },
       { label: 'Feature Flags', href: '/platform/feature-flags', permission: 'settings.read', icon: 'ToggleLeft', phase: 'now' },

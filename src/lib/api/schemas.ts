@@ -349,6 +349,55 @@ export const prescriptionFeedSchema = z.object({
 export type PrescriptionFeedDto = z.infer<typeof prescriptionFeedSchema>;
 export const paginatedPrescriptionsSchema = paginatedSchema(prescriptionFeedSchema);
 
+// ---------------------------------------------------------------------------
+// E-Prescriptions (admin monitoring)
+// ---------------------------------------------------------------------------
+
+export const eprescriptionSummarySchema = z.object({
+  id: uuid,
+  public_id: z.string().nullable().optional(),
+  status: z.string(),
+  prescription_type: z.string().nullable().optional(),
+  version: z.number().int().optional(),
+  diagnosis: z.string().nullable().optional(),
+  item_count: z.number().int().nonnegative().optional(),
+  medication_names: z.array(z.string()).default([]),
+  prescriber_name: z.string().nullable().optional(),
+  patient_id: uuid,
+  patient_name: z.string().nullable().optional(),
+  pharmacy_id: uuid.nullable().optional(),
+  nepp_status: z.string().nullable().optional(),
+  signed_at: z.string().min(1).nullable().optional(),
+  issued_at: z.string().min(1).nullable().optional(),
+  expires_at: z.string().min(1).nullable().optional(),
+  created_at: z.string().min(1).nullable().optional(),
+});
+export type EprescriptionSummaryDto = z.infer<typeof eprescriptionSummarySchema>;
+export const paginatedEprescriptionsSchema = paginatedSchema(eprescriptionSummarySchema);
+
+export const neppTransactionSchema = z.object({
+  id: uuid,
+  prescription_id: uuid,
+  provider: z.string().nullable().optional(),
+  external_reference: z.string().nullable().optional(),
+  transaction_type: z.string().nullable().optional(),
+  request_status: z.string(),
+  response_status: z.number().int().nullable().optional(),
+  attempt_count: z.number().int().nonnegative().optional(),
+  last_attempt_at: z.string().min(1).nullable().optional(),
+  error_code: z.string().nullable().optional(),
+});
+export type NeppTransactionDto = z.infer<typeof neppTransactionSchema>;
+export const paginatedNeppTransactionsSchema = paginatedSchema(neppTransactionSchema);
+
+export const eprescriptionAnalyticsSchema = z.object({
+  total: z.number().int().nonnegative(),
+  created_today: z.number().int().nonnegative(),
+  nepp_failures: z.number().int().nonnegative(),
+  completed: z.number().int().nonnegative(),
+});
+export type EprescriptionAnalyticsDto = z.infer<typeof eprescriptionAnalyticsSchema>;
+
 /**
  * Detail parse — adds the gated clinical fields (prescriber `diagnosis`,
  * per-medication `instructions`); render requires `prescriptions.clinical`.

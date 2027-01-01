@@ -24,6 +24,7 @@ const PROTECTED_PREFIXES = [
   '/appointments',
   '/consultations',
   '/prescriptions',
+  '/eprescriptions',
   '/orders',
   '/pharmacies',
   '/lab-bookings',
