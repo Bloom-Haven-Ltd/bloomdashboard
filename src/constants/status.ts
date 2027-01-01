@@ -16,6 +16,7 @@
 
 import type { LucideIcon } from 'lucide-react';
 import {
+  AlertCircle,
   Archive,
   Ban,
   CircleCheck,
@@ -211,6 +212,63 @@ export const prescriptionStatusConfig: Record<string, StatusConfig> = {
     icon: CircleCheck,
   },
   cancelled,
+};
+
+/** E-prescription lifecycle statuses (eprescribing module `LifecycleStatus`). */
+export const eprescriptionStatusConfig: Record<string, StatusConfig> = {
+  draft: { label: 'Draft', meaning: 'Not yet submitted for signing.', tone: 'neutral', icon: CircleDashed },
+  pending_validation: { label: 'Pending Validation', meaning: 'Awaiting validation checks.', tone: 'warning', icon: Clock },
+  pending_signature: { label: 'Pending Signature', meaning: 'Awaiting the prescriber signature.', tone: 'warning', icon: FileClock },
+  signed: { label: 'Signed', meaning: 'Signed and ready to transmit to NEPP.', tone: 'info', icon: Send },
+  pending_nepp_transmission: {
+    label: 'Pending NEPP Transmission',
+    meaning: 'Being sent to the national e-prescription platform.',
+    tone: 'info',
+    icon: Send,
+  },
+  nepp_accepted: { label: 'NEPP Accepted', meaning: 'Accepted by the national e-prescription platform.', tone: 'info', icon: CircleCheck },
+  issued: { label: 'Issued', meaning: 'Issued and available to the pharmacy.', tone: 'info', icon: Send },
+  pending_pharmacy_review: {
+    label: 'Pending Pharmacy Review',
+    meaning: 'Awaiting review by the dispensing pharmacy.',
+    tone: 'warning',
+    icon: Clock,
+  },
+  verified: { label: 'Verified', meaning: 'Verified by the pharmacy.', tone: 'info', icon: ShieldCheck },
+  partially_dispensed: {
+    label: 'Partially Dispensed',
+    meaning: 'Some items were dispensed; others remain.',
+    tone: 'warning',
+    icon: CircleDot,
+  },
+  dispensed: { label: 'Dispensed', meaning: 'Dispensed by the pharmacy.', tone: 'success', icon: CircleCheck },
+  completed: { label: 'Completed', meaning: 'Completed successfully.', tone: 'success', icon: CircleCheck },
+  cancelled: { label: 'Cancelled', meaning: 'Cancelled before completion.', tone: 'neutral', icon: Ban },
+  revoked: { label: 'Revoked', meaning: 'Withdrawn by the prescriber.', tone: 'danger', icon: Ban },
+  rejected: { label: 'Rejected', meaning: 'Rejected by the pharmacy or NEPP.', tone: 'danger', icon: XCircle },
+  expired: { label: 'Expired', meaning: 'The prescription expired before dispensing.', tone: 'neutral', icon: Clock },
+  on_hold: { label: 'On Hold', meaning: 'Paused; requires review before continuing.', tone: 'warning', icon: PauseCircle },
+  transmission_failed: {
+    label: 'Transmission Failed',
+    meaning: 'The NEPP submission failed.',
+    tone: 'danger',
+    icon: XCircle,
+  },
+};
+
+/** NEPP transaction request states. */
+export const neppRequestStatusConfig: Record<string, StatusConfig> = {
+  pending: { label: 'Pending', meaning: 'Request sent; outcome not yet known.', tone: 'warning', icon: Clock },
+  accepted: { label: 'Accepted', meaning: 'Accepted by NEPP.', tone: 'success', icon: CircleCheck },
+  completed: { label: 'Completed', meaning: 'Completed by NEPP.', tone: 'success', icon: CircleCheck },
+  failed: { label: 'Failed', meaning: 'The request failed.', tone: 'danger', icon: XCircle },
+  not_configured: {
+    label: 'Not Configured',
+    meaning: 'NEPP is not configured; the request was not sent.',
+    tone: 'warning',
+    icon: AlertCircle,
+  },
+  cancelled: { label: 'Cancelled', meaning: 'Cancelled before completion.', tone: 'neutral', icon: Ban },
 };
 
 /** PharmacyStatus / partner account state. */

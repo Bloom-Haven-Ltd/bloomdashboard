@@ -35,18 +35,23 @@ interface ModalProps {
 export function Modal({ open, onClose, title, description, children, footer, size = 'md' }: ModalProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!open) return;
     previouslyFocused.current = document.activeElement as HTMLElement | null;
 
     const panel = panelRef.current;
-    panel?.querySelector<HTMLElement>('input, select, textarea, button')?.focus();
+    const initialTarget =
+      panel?.querySelector<HTMLElement>('[autofocus], textarea, input, select') ??
+      panel?.querySelector<HTMLElement>('button');
+    initialTarget?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.stopPropagation();
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (event.key === 'Tab' && panel) {
@@ -75,7 +80,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
       document.body.style.overflow = overflow;
       previouslyFocused.current?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (typeof window === 'undefined') return null;
 
